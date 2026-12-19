@@ -2598,7 +2598,7 @@ function begin23(){if(pause25.open)pause25.close();arenaFX.reset();devices24=[];
  for(let j=0;j<7;j++)lineup[13-j]=second23[j]??pool[j]
  rival=lineup[13];lastActorByTeam=[hero,rival]
  sportsAudio.countStop();sportsAudio.champStop()
- state='game';points=[0,0];winner=-1;if(mode===0)dodge27.init();else reset(0);startCount=2.85;sportsAudio.scene('match',mode);sportsAudio.countStart()
+ state='game';points=[0,0];winner=-1;if(mode===0)dodge27.init();else reset(0);startCount=2.85;sportsAudio.scene('match',mode);sportsAudio.countStart();window.sportsMedals?.start({mode,duel,hero,arena:arena23,cup:!!cup23})
 }
 
 function home(){if(pause25.open)pause25.close();duel=false;format23=pickSide=0;cup23=null;second23=[];clear23();stick4=null;frame?.remove();frame=null;openScreen('title');paused=false;keys={};held={};window.focus()}
@@ -2620,7 +2620,7 @@ function reset(side){clear23(true);next20=null;swipe20=0;streak19=assist19=0;are
 function point(j,n=1){
  if(mode===1||!fxOn||films9.length<=8)arenaFX.score(j)
  let scorerId=mode===1?ps[j]?.id:(lastActorByTeam[j]??ps.find(q=>q.j===j)?.id??(j?rival:hero));lastActorByTeam[j]=scorerId
- for(let i of [208,480,752])pop(5,i,208,265,0,.85);points[j]+=n;show9=mode!==1&&fxOn&&films9.length>8;delay=show9?2.45:1.15;gain9(j?16:28);sportsAudio.whistle(0);cheer9(scorerId,j===1);team=1-j;if(mode===3)team=j
+ for(let i of [208,480,752])pop(5,i,208,265,0,.85);points[j]+=n;window.sportsMedals?.point(j);show9=mode!==1&&fxOn&&films9.length>8;delay=show9?2.45:1.15;gain9(j?16:28);sportsAudio.whistle(0);cheer9(scorerId,j===1);team=1-j;if(mode===3)team=j
  if(points[j]>=(mode===2?11:7))winner=j
  say((duel?(j?'2P':'1P'):j?'CPU':'VOCÊ')+'  +'+n,1.55)
 }
@@ -3438,10 +3438,10 @@ function release(k){if(mode===0){if(state==='game')dodge27.key(0,k,false);return
  if(k==='z'&&state==='game'&&!paused&&charge>=0&&(!duel||owner===active))shoot()}
 function key(e){let k=e.key.toLowerCase();return ({a:'left',d:'right',w:'up',s:'down',escape:'esc',' ':'z'})[k]||k.replace('arrow','')}
 onkeydown=e=>{
- if(window.pixelIntroActive)return;
+ if(window.pixelIntroActive||window.sportsMedals?.dialogOpen)return;
  if(pause25.open){e.preventDefault();if(!e.repeat)pause25.key(key(e));return}
  if(p2key23(e,true))return;if(e.repeat)return;wake();let k=key(e);keys[k]=true;press(k)}
-onkeyup=e=>{if(window.pixelIntroActive)return;if(p2key23(e,false))return;let k=key(e);keys[k]=false;release(k)}
+onkeyup=e=>{if(window.pixelIntroActive||window.sportsMedals?.dialogOpen)return;if(p2key23(e,false))return;let k=key(e);keys[k]=false;release(k)}
 function at(e){let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*540/r.height;return buttons.find(q=>x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h)}
 c.onpointerdown=e=>{wake();let q=at(e);if(!q)return;c.setPointerCapture(e.pointerId);if(q.key){held[e.pointerId]=q.key;press(q.key)}else{q.fn();sportsAudio.ui('tap')}}
 c.onpointerup=c.onpointercancel=e=>{if(e.pointerId===stick4?.id)stick4=null;release(held[e.pointerId]);delete held[e.pointerId]}
@@ -3735,7 +3735,7 @@ const dodge27=(()=>{
   const hit=!!who
   if(hit){
    who.out=true;who.hit=.63
-   points[j]++;power(j,19);power(1-j,22)
+   points[j]++;window.sportsMedals?.point(j);power(j,19);power(1-j,22)
    arenaFX.impact(b.x,b.y-b.z,1,4);sportsAudio.strike(1.16)
    sportsAudio.champCheer(.48);pad19.rumble(130,.56)
    if(fxOn)freeze9=.043
@@ -4040,8 +4040,9 @@ const dodge27=(()=>{
 })()
 
 function draw(ms){
+ if(state==='end')window.sportsMedals?.finish({points,winner,cupFinal:!!cup23&&round23()===2});
  if(cup23&&state==='end')result23(...points)
- if(!window.pixelIntroActive){pad19.poll();padTwo23()}
+ if(!window.pixelIntroActive&&!window.sportsMedals?.dialogOpen){pad19.poll();padTwo23()}
  let dt=clamp((ms-last)/1000,0,.04);last=ms;t+=dt;previewTime=(previewTime+dt*(previewRun?1.95:1.14))%1;buttons=[]
  if(state==='game'&&paused)pause25.paint()
  else{

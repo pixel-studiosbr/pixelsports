@@ -11,9 +11,12 @@
 <link rel="apple-touch-icon" href="./assets/brand/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./pixel-id.css">
 <link rel="preload" href="./assets/brand/pixel-console.webp" as="image">
 <link rel="preload" href="./assets/brand/pixel-engine.webp" as="image">
 <script defer src="./pwa.js"></script>
+<script defer src="./pixel-release.js"></script>
+<script defer src="./pixel-id.js"></script>
 <script defer src="./game.js"></script>
 </head>
 <body>
@@ -28,6 +31,7 @@
 <button id="pwa-offline" type="button">↓ Preparar offline</button>
 <span id="pwa-status" role="status"></span>
 </div>
+<div id="pixelTools" hidden><button type="button" id="pixelAccount">Pixel ID</button><button type="button" id="pixelMedals">Medalhas · 40</button></div>
 <noscript>Ative o JavaScript para jogar Pixel Sports.</noscript>
 </body>
 </html>

@@ -1,0 +1,6 @@
+PIXEL SPORTS V27 — ATUALIZAÇÃO PIXEL ID + 40 MEDALHAS
+Extraia o ZIP na raiz dos arquivos da versão Pixel Sports V27 PWA GitHub, substituindo os arquivos com os mesmos nomes e adicionando os novos.
+Não apague assets/, manifest.webmanifest, style.css, pwa.js ou .nojekyll.
+Depois aplique o pacote de regras do Firebase antes de testar o login e as medalhas.
+Após publicar, feche e reabra o jogo para permitir que o Service Worker atualize o cache.
+No menu inicial, Pixel ID e Medalhas aparecem no canto superior. O jogo funciona sem login.

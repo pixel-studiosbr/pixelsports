@@ -1,0 +1,30 @@
+#pixelTools{position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:7px}
+#pixelTools[hidden]{display:none!important}
+#pixelTools button{border:1px solid #bc99ff;border-radius:999px;padding:8px 14px;background:#27134fe9;color:#fff;font:bold 12px system-ui;cursor:pointer;touch-action:manipulation}
+#sportsPixelDialog{position:fixed;inset:0;margin:auto;width:min(90vw,480px);max-height:85dvh;overflow:auto;padding:17px;border:2px solid #986aff;border-radius:18px;box-sizing:border-box;background:#160f36;color:#f5edff;font:14px/1.5 system-ui;touch-action:pan-y;user-select:text}
+#sportsPixelDialog::backdrop{background:#050016bf}
+#sportsPixelDialog *{box-sizing:border-box;touch-action:pan-y;user-select:text}
+#sportsPixelDialog button{touch-action:manipulation;cursor:pointer;user-select:none}
+#sportsPixelDialog .pid-head{display:flex;align-items:center;justify-content:space-between;color:#efdfff;font:900 21px system-ui;margin-bottom:12px}
+#sportsPixelDialog .pid-close{font:bold 24px system-ui;color:white;background:#4d2b83;border:1px solid #bd9bff;border-radius:9px;width:38px;height:38px}
+#sportsPixelDialog p{padding:8px 0;overflow-wrap:anywhere}
+#sportsPixelDialog label{display:block;margin-top:8px}
+#sportsPixelDialog input{display:block;width:100%;background:#0d0825;border:1px solid #8f68dc;border-radius:9px;padding:12px;margin-top:4px;color:white;font:16px system-ui;touch-action:manipulation}
+#sportsPixelDialog .pid-action{display:block;width:100%;border:1px solid #b48dff;border-radius:9px;padding:10px;background:linear-gradient(#7042c5,#48268f);font:700 14px system-ui;color:white;margin-top:10px}
+#sportsPixelDialog .pid-action.secondary{background:#30214f}
+#sportsPixelDialog .pid-site{display:block;margin-top:16px;color:#caafff}
+#sportsPixelDialog .pid-score{font:14px system-ui;margin:10px 0}
+#sportsPixelDialog .pid-score b{font-size:24px;color:#ffdf79}
+#sportsPixelDialog .pid-bar{height:8px;border-radius:9px;background:#3a2c60;overflow:hidden}
+#sportsPixelDialog .pid-bar div{height:100%;background:#ffce52}
+#sportsPixelDialog ul{list-style:none;padding:0;margin-top:12px}
+#sportsPixelDialog li{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:1px solid #4c3970;color:#aaa4c3}
+#sportsPixelDialog li.earned{color:#fff1bd;background:#2c2252}
+#sportsPixelDialog li.pending{color:#ddd0ff}
+#sportsPixelDialog li div{flex:1}
+#sportsPixelDialog li div span,#sportsPixelDialog li small{display:block;font-size:12px}
+#sportsPixelDialog li small{opacity:.75}
+#sportsPixelDialog .pid-rank{min-width:61px;text-align:center;font:bold 10px system-ui;padding:6px 4px;border-radius:7px}
+.pid-rank.bronze{background:#78452b;color:#ffd3a7}.pid-rank.silver{background:#515b72;color:#f2f6ff}.pid-rank.gold{background:#745211;color:#ffe781}.pid-rank.pixel{background:#573694;color:#e6c8ff}
+.sports-medal-toast{position:fixed;z-index:25;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:90vw;text-align:center;padding:10px 15px;border:2px solid #bf91ff;border-radius:12px;background:#201239;color:#ffe5a0;font:bold 13px system-ui;pointer-events:none}
+@media(max-width:650px){#pixelTools{left:0;right:0;justify-content:center}#pixelTools button{font-size:11px;padding:6px 10px}}
