@@ -1,0 +1,7 @@
+PIXEL SPORTS — PWA V27
+1. Extraia todos os arquivos na raiz do repositório (index.html, assets/, etc.).
+2. Ative GitHub Pages para o branch/pasta correspondente. Não envie o ZIP como único arquivo.
+3. Abra o endereço HTTPS do jogo. No Chrome/Edge compatível, use Instalar jogo ou o menu do navegador.
+4. Para jogar sem conexão, na tela inicial escolha Preparar offline e aguarde a confirmação. O primeiro download exige conexão e espaço disponível.
+5. No iPhone/iPad: Safari > Compartilhar > Adicionar à Tela de Início.
+Todos os sprites e áudios originais foram mantidos. O HTML agora referencia os arquivos locais; todos os caminhos são relativos ao repositório.

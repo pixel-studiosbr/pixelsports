@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pixel Sports</title>
+<meta name="theme-color" content="#211044">
+<meta name="description" content="Pixel Sports — quatro esportes e os personagens da Pixel Studios.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/brand/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/brand/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./assets/brand/pixel-console.webp" as="image">
+<link rel="preload" href="./assets/brand/pixel-engine.webp" as="image">
+<script defer src="./pwa.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<canvas width="960" height="540" id="c" aria-label="Pixel Sports"></canvas>
+<div id="pixel-intro" role="dialog" aria-label="Introdução Pixel Studios">
+<img id="pixel-intro-console" src="./assets/brand/pixel-console.webp" alt="Made for Pixel Console">
+<img id="pixel-intro-engine" src="./assets/brand/pixel-engine.webp" alt="Powered by Pixel Engine">
+<button id="pixel-intro-skip" type="button">PULAR INTRO ▸</button>
+</div>
+<div id="pwa-tools" hidden>
+<button id="pwa-install" type="button" hidden>⬇ Instalar jogo</button>
+<button id="pwa-offline" type="button">↓ Preparar offline</button>
+<span id="pwa-status" role="status"></span>
+</div>
+<noscript>Ative o JavaScript para jogar Pixel Sports.</noscript>
+</body>
+</html>
